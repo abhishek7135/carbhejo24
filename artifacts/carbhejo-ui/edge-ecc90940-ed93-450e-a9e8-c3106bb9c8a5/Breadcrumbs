@@ -1,0 +1,10 @@
+0:00:00 Startup
+0:00:00 Microsoft.DeleteProfileHelper.CleanUpEphemeralProfiles
+0:00:00 Microsoft.DeleteProfileHelper.CleanUpDeletedProfiles
+0:00:00 Microsoft.NewBrowser_Normal
+0:00:00 Microsoft.BrowserList.AddBrowser
+0:00:09 Memory Pressure: Moderate
+0:00:19 Memory Pressure: Moderate
+0:00:24 Memory Pressure: None
+0:00:29 Memory Pressure: Moderate
+0:00:34 Memory Pressure: None

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client", "vitest/globals"],
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@carbhejo/shared": ["../../packages/shared/src/index.ts"]
+    },
+    "strict": false
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "server.ts", "vite.config.ts", "playwright.config.ts", "tests/**/*.ts", "tests/**/*.tsx"]
+}

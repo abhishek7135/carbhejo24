@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFF8F2" />
+    <title>CarBhejo</title>
+    <meta name="description" content="Premium all-India vehicle transport brokerage and operations platform" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      #app-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(247, 197, 139, 0.48), transparent 32%),
+          radial-gradient(circle at 84% 20%, rgba(233, 138, 43, 0.14), transparent 24%),
+          linear-gradient(180deg, #fffaf6 0%, #fff8f2 56%, #fff5ed 100%);
+        transition: opacity 0.65s ease, visibility 0.65s ease;
+      }
+
+      #app-boot.app-boot-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .app-boot__card {
+        width: min(560px, calc(100vw - 2rem));
+        display: grid;
+        gap: 1rem;
+        padding: 1.5rem;
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.72));
+        border: 1px solid rgba(201, 106, 18, 0.14);
+        box-shadow: 0 30px 60px rgba(16, 35, 62, 0.1);
+        backdrop-filter: blur(18px);
+        font-family: 'Manrope', 'Segoe UI', sans-serif;
+        color: #10233E;
+      }
+
+      .app-boot__badge {
+        width: fit-content;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(233, 138, 43, 0.16);
+        color: #C96A12;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .app-boot__title {
+        margin: 0;
+        font-family: 'Outfit', 'Segoe UI', sans-serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .app-boot__subtitle {
+        margin: 0;
+        color: #5F6B7A;
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .app-boot__route {
+        position: relative;
+        height: 86px;
+        border-radius: 26px;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(255,255,255,0.74), rgba(247, 197, 139, 0.2));
+        border: 1px solid rgba(201, 106, 18, 0.12);
+      }
+
+      .app-boot__route::before {
+        content: '';
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 50%;
+        height: 2px;
+        border-radius: 999px;
+        background:
+          linear-gradient(90deg, rgba(233,138,43,0.18), rgba(233,138,43,0.95), rgba(233,138,43,0.18));
+        transform: translateY(-50%);
+      }
+
+      .app-boot__stop {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #F7C58B;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 8px rgba(233, 138, 43, 0.08);
+      }
+
+      .app-boot__stop--start { left: 10%; }
+      .app-boot__stop--mid { left: 50%; }
+      .app-boot__stop--end { left: 90%; }
+
+      .app-boot__car {
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #FFE7C8, #E98A2B 65%);
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 12px rgba(233, 138, 43, 0.14);
+        animation: app-boot-drive 1.8s cubic-bezier(.22,1,.36,1) infinite;
+      }
+
+      .app-boot__car::after {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.86);
+      }
+
+      @keyframes app-boot-drive {
+        0% { left: 10%; opacity: 0.2; }
+        16% { opacity: 1; }
+        48% { left: 50%; opacity: 1; }
+        84% { opacity: 1; }
+        100% { left: 90%; opacity: 0.2; }
+      }
+    </style>
+    <!--app-head-->
+  </head>
+  <body>
+    <div id="app-boot" aria-hidden="true">
+      <div class="app-boot__card">
+        <div class="app-boot__badge">CarBhejo</div>
+        <h1 class="app-boot__title">Preparing your transport route</h1>
+        <p class="app-boot__subtitle">Loading a calmer vehicle movement experience with cleaner visuals, faster page flow, and trusted support details.</p>
+        <div class="app-boot__route">
+          <span class="app-boot__stop app-boot__stop--start"></span>
+          <span class="app-boot__stop app-boot__stop--mid"></span>
+          <span class="app-boot__stop app-boot__stop--end"></span>
+          <span class="app-boot__car"></span>
+        </div>
+      </div>
+    </div>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/entry-client.tsx"></script>
+  </body>
+</html>

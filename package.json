@@ -1,0 +1,37 @@
+{
+  "name": "carbhejo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CarBhejo multi-tenant vehicle transport operations platform for India",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "npm.cmd --workspace packages/shared run build",
+    "dev": "concurrently \"npm:dev:shared\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:shared": "npm.cmd --workspace packages/shared run dev",
+    "dev:api": "npm.cmd --workspace apps/api run dev",
+    "dev:web": "npm.cmd --workspace apps/web run dev",
+    "build": "npm.cmd --workspace packages/shared run build && npm.cmd --workspace apps/api run build && npm.cmd --workspace apps/web run build",
+    "test": "npm.cmd --workspace packages/shared run test && npm.cmd --workspace apps/api run test && npm.cmd --workspace apps/web run test",
+    "seed": "npm.cmd --workspace apps/api run seed",
+    "lint": "npm.cmd --workspace apps/api run lint && npm.cmd --workspace apps/web run lint && npm.cmd --workspace packages/shared run lint",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "concurrently": "^9.1.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "pdf-parse": "^2.4.5",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,css,md}": [
+      "prettier --write"
+    ]
+  }
+}

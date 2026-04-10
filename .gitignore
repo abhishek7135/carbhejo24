@@ -1,0 +1,14 @@
+node_modules
+dist
+.turbo
+.cache
+.vite
+.DS_Store
+coverage
+playwright-report
+test-results
+apps/api/uploads
+apps/api/tmp
+.env
+.env.local
+*.log
